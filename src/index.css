@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* --- Helper: full-screen black background with gradient overlay --- */
+.fullscreen-bg {
+  @apply bg-black bg-gradient-to-r from-black via-gray-900 to-gray-800 text-white min-h-screen flex items-center justify-center;
+}
+
+/* --- Helper: centred container with some padding & max width --- */
+.centered-container {
+  @apply mx-auto px-4 py-8 max-w-4xl;
+}
+
+/* --- Helper: movie card style --- */
+.movie-card {
+  @apply bg-gradient-to-t from-gray-800 to-black rounded-lg overflow-hidden shadow-lg text-white;
+}
+
+.movie-card img {
+  @apply w-full h-auto object-cover;
+}
+
+.movie-card-body {
+  @apply p-4 flex flex-col;
+}
+
+.movie-card-title {
+  @apply text-2xl font-bold mb-2;
+}
+
+.movie-card-description {
+  @apply text-sm text-gray-300 flex-grow;
+}
+
+.movie-card-button {
+  @apply mt-4 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white py-2 px-4 rounded;
+}
+
+/* ---- IMPORT GOOGLE FONTS ---- */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap");
+/* ---- GOOGLE FONTS ---- */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+
+/* ---- TAILWIND ---- */
+/* ---- IMPORT TAILWIND ---- */
+@import "tailwindcss";
+
+/* ---- THEME VARIABLES ---- */
+@theme {
+  --color-primary: #030014;
+
+  --color-light-100: #ececfb;
+  --color-light-200: #a8b5db;
+
+  --color-gray-100: #9ca4ab;
+
+  --color-dark-100: #0f0d23;
+
+  --font-dm-sans: "DM Sans", sans-serif;
+
+  --breakpoint-xs: 480px;
+
+  --background-image-hero-pattern: url("/hero-bg.png");
+}
+
+/* ---- BASE STYLING ---- */
+@layer base {
+  body {
+    font-family: var(--font-dm-sans);
+    background: linear-gradient(
+      to bottom,
+      #000000,
+      #0d0d15,
+      #14141f,
+      #09090f
+    );
+    color: white;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: #6a00ff;
+    color: white;
+  }
+}
+
+/* OPTIONAL: MOVIE CARD STYLING */
+.movie-card {
+  @apply bg-gradient-to-b from-gray-900/70 to-black/90 rounded-xl shadow-2xl p-4 border border-gray-800 hover:scale-105 transition-all duration-300 cursor-pointer;
+}
+
+.movie-title {
+  @apply text-lg font-bold tracking-wide text-white;
+}
+
+.movie-desc {
+  @apply text-sm text-gray-300;
+}
+/* ---- CUSTOM HEADING STYLES (Taken from your screenshot) ---- */
+
+h1 {
+  @apply mx-auto max-w-4xl text-center text-5xl font-bold leading-tight tracking-wide sm:text-6xl;
+  font-family: var(--font-bebas);
+}
+
+h2 {
+  @apply text-2xl font-bold text-white sm:text-3xl;
+  font-family: var(--font-dm-sans);
+}
+
+.gradient-text-red {
+  @apply bg-gradient-to-r from-red-600 to-purple-600 bg-clip-text text-transparent;
+}
+.gradient-text-shine {
+  @apply bg-gradient-to-r from-[#ff0080] via-[#7928ca] to-[#2afadf] bg-clip-text text-transparent;
+}
+.gradient-text-gold {
+  @apply bg-gradient-to-r from-[#e6c200] via-[#ffcc33] to-[#ffed88] bg-clip-text text-transparent;
+}
+.gradient-text-metal {
+  @apply bg-gradient-to-r from-[#ffffff] via-[#d0d0d0] to-[#808080] bg-clip-text text-transparent;
+}
+.gradient-text-rainbow {
+  @apply bg-gradient-to-r from-red-500 via-yellow-400 via-green-400 via-blue-500 to-purple-600 bg-clip-text text-transparent;
+}
+.gradient-text-premium {
+  @apply bg-gradient-to-r from-[#ff0080] via-[#ff4d4d] via-[#ffbf00] to-[#ffffff] bg-clip-text text-transparent;
+}
+.poster-frame {
+  @apply relative flex items-center justify-center;
+}
+
+.poster-frame::before {
+  content: "";
+  @apply absolute h-[36vh] w-[36vh] bg-[#0a1a3a] blur-[80px] opacity-60 rounded-2xl;
+}
+
+.poster-frame::after {
+  content: "";
+  @apply absolute h-[32vh] w-[32vh] bg-gradient-to-b from-transparent via-[#0a1a3a] to-transparent blur-[50px] rounded-xl;
+}
